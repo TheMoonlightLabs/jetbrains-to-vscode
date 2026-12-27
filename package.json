@@ -1,0 +1,12 @@
+{
+  "name": "jetbrains-to-vscode",
+  "version": "0.1.0",
+  "description": "Zero-upload JetBrains XML to VSCode/Zed keymap and launch.json migrator",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": ["jetbrains", "vscode", "zed", "migration", "keymap", "launch"],
+  "author": "TheMoonlightLabs",
+  "license": "MIT"
+}
