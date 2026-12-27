@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JetBrains to VSCode &amp; Zed Migrator — sig-018</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #131a26; --border: #232d3f; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: baseline; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    textarea { width: 100%; height: 260px; background: #070a0f; color: #a5d6ff; border: 1px solid var(--border); border-radius: 6px; padding: 0.8rem; font-family: monospace; font-size: 0.85rem; box-sizing: border-box; }
+    button { background: var(--accent); color: #0b0f17; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-weight: 600; margin-top: 0.5rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>JetBrains to VSCode &amp; Zed Migrator</h1>
+        <small style="color:var(--muted)">100% Client-Side Zero-Upload Converter · Solves sig-018</small>
+      </div>
+      <span style="background:#1f2937; color:#3fb950; font-weight:600; padding:0.2rem 0.6rem; border-radius:4px; font-size:0.8rem;">Zero Network Calls</span>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h3>1. JetBrains Keymap XML -> VSCode keybindings.json</h3>
+        <textarea id="xmlKeymap">&lt;keymap version="1" name="Custom"&gt;
+  &lt;action id="SearchEverywhere"&gt;
+    &lt;keyboard-shortcut first-keystroke="shift shift" /&gt;
+  &lt;/action&gt;
+  &lt;action id="FindInPath"&gt;
+    &lt;keyboard-shortcut first-keystroke="ctrl shift f" /&gt;
+  &lt;/action&gt;
+&lt;/keymap&gt;</textarea>
+        <button id="btnKeymap">Convert Keymap</button>
+        <textarea id="outKeymap" readonly style="margin-top:0.8rem;" placeholder="keybindings.json will appear here..."></textarea>
+      </div>
+
+      <div class="card">
+        <h3>2. Run Configuration XML -> VSCode launch.json</h3>
+        <textarea id="xmlRun">&lt;component name="ProjectRunConfigurationManager"&gt;
+  &lt;configuration name="Start API" type="PythonConfigurationType"&gt;
+    &lt;option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" /&gt;
+    &lt;option name="PARAMETERS" value="--port 8000" /&gt;
+  &lt;/configuration&gt;
+&lt;/component&gt;</textarea>
+        <button id="btnRun">Convert Run Config</button>
+        <textarea id="outRun" readonly style="margin-top:0.8rem;" placeholder="launch.json will appear here..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { convertKeymapXml, convertRunConfigurationsXml } from "./src/migrator.mjs";
+
+    document.getElementById("btnKeymap").addEventListener("click", () => {
+      const xml = document.getElementById("xmlKeymap").value;
+      const res = convertKeymapXml(xml);
+      document.getElementById("outKeymap").value = JSON.stringify(res, null, 2);
+    });
+
+    document.getElementById("btnRun").addEventListener("click", () => {
+      const xml = document.getElementById("xmlRun").value;
+      const res = convertRunConfigurationsXml(xml);
+      document.getElementById("outRun").value = JSON.stringify(res, null, 2);
+    });
+  </script>
+</body>
+</html>
